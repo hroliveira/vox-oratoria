@@ -58,7 +58,7 @@ export const SessionItem: React.FC<SessionItemProps> = ({ session, onSelectSessi
                                 <span>Duração: {session.duracao}</span>
                             )}
                             {session.practiceAttempts && session.practiceAttempts.length > 0 && 
-                                <span className="flex items-center gap-1.5 font-semibold text-purple-300">
+                                <span className="flex items-center gap-1.5 font-semibold text-accent">
                                     <EvolutionIcon className="w-4 h-4" />
                                     {session.practiceAttempts.length} Prática(s)
                                 </span>
@@ -71,7 +71,7 @@ export const SessionItem: React.FC<SessionItemProps> = ({ session, onSelectSessi
                             }
                         </div>
                         {coach && (
-                            <div className="flex items-center gap-1.5 mt-2 text-xs text-indigo-300 bg-indigo-500/10 px-2 py-1 rounded-full w-fit">
+                            <div className="flex items-center gap-1.5 mt-2 text-xs text-primary bg-primary/10 px-2 py-1 rounded-full w-fit">
                                 <CoachIcon className="w-4 h-4" />
                                 <span>Coach: {coach.name}</span>
                             </div>

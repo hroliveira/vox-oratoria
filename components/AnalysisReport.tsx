@@ -126,7 +126,7 @@ const getEventClassName = (eventType: string) => {
         case 'UNCLEAR_PHRASE': return 'bg-amber-500/20 border-b-2 border-amber-500/50 cursor-pointer';
         case 'MONOTONE_DELIVERY': return 'bg-blue-500/20 border-b-2 border-blue-500/50 cursor-pointer';
         case 'STRONG_PHRASE': return 'bg-green-500/20 border-b-2 border-green-500/50 cursor-pointer';
-        default: return 'bg-purple-500/20 border-b-2 border-purple-500/50 cursor-pointer';
+        default: return 'bg-primary/20 border-b-2 border-primary/50 cursor-pointer';
     }
 };
 
@@ -136,6 +136,16 @@ interface InteractiveTranscriptProps {
     onToggleTooltip: (content: string, rect: DOMRect) => void;
 }
 
+type TranscriptEvent = {
+    eventType: string;
+    text: string;
+    suggestion: string;
+};
+
+type TranscriptSegment =
+    | { type: 'text'; content: string }
+    | { type: 'event'; content: string; event: TranscriptEvent };
+
 type TooltipState = {
     content: string;
     top: number;
@@ -144,11 +154,11 @@ type TooltipState = {
 } | null;
 
 const InteractiveTranscript: React.FC<InteractiveTranscriptProps> = ({ transcript, events, onToggleTooltip }) => {
-    const segments = useMemo(() => {
-        if (!events || events.length === 0) return [{ type: 'text' as const, content: transcript }];
-        const sortedEvents = [...(events || [])];
+    const segments = useMemo<TranscriptSegment[]>(() => {
+        if (!events || events.length === 0) return [{ type: 'text', content: transcript }];
+        const sortedEvents = [...(events || [])] as TranscriptEvent[];
         sortedEvents.sort((a, b) => transcript.indexOf(a.text) - transcript.indexOf(b.text));
-        const result: { type: 'text' | 'event'; content: string; event?: any }[] = [];
+        const result: TranscriptSegment[] = [];
         let lastIndex = 0;
         sortedEvents.forEach(event => {
             if (!event.text) return;
@@ -349,7 +359,7 @@ const QASessionView: React.FC<{ qaSession: QASession }> = ({ qaSession }) => {
                                 <span className="text-xs font-bold text-text-secondary uppercase">Sua Resposta:</span>
                                 <p className="text-sm text-text-primary mt-1 italic">"{interaction.userAnswer}"</p>
                             </div>
-                            <div className="flex items-start gap-2 bg-indigo-500/10 p-2 rounded text-xs text-indigo-200">
+                            <div className="flex items-start gap-2 bg-primary/10 p-2 rounded text-xs text-primary">
                                 <span className="font-bold shrink-0">Feedback:</span>
                                 <p>{interaction.feedback}</p>
                             </div>
@@ -421,7 +431,7 @@ const AnalysisReportComponent: React.FC<AnalysisReportProps> = ({
     const points: string[] = [];
     if (!displayedReport) return points;
 
-    if (displayedReport.clareza?.nota >= 8) {
+    if ((displayedReport.clareza?.nota ?? 0) >= 8) {
         points.push("Excelente clareza na comunicação, facilitando a compreensão da mensagem.");
     }
 
@@ -431,13 +441,13 @@ const AnalysisReportComponent: React.FC<AnalysisReportProps> = ({
         points.push("Discurso limpo e direto, sem o uso de vícios de linguagem.");
     }
 
-    if (displayedReport.estrutura?.abertura.nota >= 8) {
+    if ((displayedReport.estrutura?.abertura?.nota ?? 0) >= 8) {
         points.push("A abertura do discurso foi forte e capturou a atenção inicial.");
     }
-    if (displayedReport.estrutura?.desenvolvimento.nota >= 8) {
+    if ((displayedReport.estrutura?.desenvolvimento?.nota ?? 0) >= 8) {
         points.push("O desenvolvimento do tema foi bem estruturado e coeso.");
     }
-    if (displayedReport.estrutura?.conclusao.nota >= 8) {
+    if ((displayedReport.estrutura?.conclusao?.nota ?? 0) >= 8) {
         points.push("A conclusão foi eficaz e resumiu bem os pontos principais.");
     }
     
@@ -456,8 +466,9 @@ const AnalysisReportComponent: React.FC<AnalysisReportProps> = ({
     const points: string[] = [];
     if (!displayedReport) return points;
 
-    if (displayedReport.clareza?.nota < 5) {
-        points.push(`A clareza geral da mensagem pode ser melhorada. (${displayedReport.clareza.justificativa})`);
+    const clarity = displayedReport.clareza;
+    if (clarity && clarity.nota < 5) {
+        points.push(`A clareza geral da mensagem pode ser melhorada. (${clarity.justificativa})`);
     }
 
     const fillerWordsCount = (displayedReport.palavrasPreenchimento || []).reduce((acc, curr) => acc + curr.contagem, 0);
@@ -475,18 +486,19 @@ const AnalysisReportComponent: React.FC<AnalysisReportProps> = ({
         points.push(displayedReport.pausas.analise);
     }
 
-    if (displayedReport.estrutura?.abertura.nota < 5) {
-        points.push(`Abertura: ${displayedReport.estrutura.abertura.analise}`);
+    const estrutura = displayedReport.estrutura;
+    if (estrutura?.abertura && estrutura.abertura.nota < 5) {
+        points.push(`Abertura: ${estrutura.abertura.analise}`);
     }
-    if (displayedReport.estrutura?.desenvolvimento.nota < 5) {
-        points.push(`Desenvolvimento: ${displayedReport.estrutura.desenvolvimento.analise}`);
+    if (estrutura?.desenvolvimento && estrutura.desenvolvimento.nota < 5) {
+        points.push(`Desenvolvimento: ${estrutura.desenvolvimento.analise}`);
     }
-    if (displayedReport.estrutura?.conclusao.nota < 5) {
-        points.push(`Conclusão: ${displayedReport.estrutura.conclusao.analise}`);
+    if (estrutura?.conclusao && estrutura.conclusao.nota < 5) {
+        points.push(`Conclusão: ${estrutura.conclusao.analise}`);
     }
     
-    if (points.length === 0 && displayedReport.clareza?.nota < 8) {
-        points.push(displayedReport.clareza.justificativa);
+    if (points.length === 0 && clarity && clarity.nota < 8) {
+        points.push(clarity.justificativa);
     }
 
     if (points.length === 0) {
@@ -579,7 +591,7 @@ const AnalysisReportComponent: React.FC<AnalysisReportProps> = ({
                      <Card>
                         <CardHeader icon={<Sparkles className="w-6 h-6"/>} title="Próximos Passos e Ações" />
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                             <button onClick={() => onPractice(session, sessionForActions.relatorio.textoOtimizado)} className="flex items-center gap-3 p-4 bg-slate-700/50 hover:bg-slate-700 rounded-lg transition-colors text-left">
+                             <button onClick={() => onPractice(session, sessionForActions.relatorio.textoOtimizado || sessionForActions.transcricao)} className="flex items-center gap-3 p-4 bg-slate-700/50 hover:bg-slate-700 rounded-lg transition-colors text-left">
                                 <OptimizedTextIcon className="w-8 h-8"/>
                                 <div><h4 className="font-semibold">Praticar Versão Otimizada</h4><p className="text-xs text-text-secondary">Treine com o texto da IA.</p></div>
                             </button>
@@ -753,7 +765,7 @@ const AnalysisReportComponent: React.FC<AnalysisReportProps> = ({
                                                     <p className="text-sm text-text-secondary italic mb-1">Sua resposta:</p>
                                                     <p className="text-text-primary">"{interaction.userAnswer}"</p>
                                                 </div>
-                                                <div className="flex items-start gap-2 bg-indigo-500/10 p-3 rounded border border-indigo-500/20 text-sm text-indigo-200">
+                                                <div className="flex items-start gap-2 bg-primary/10 p-3 rounded border border-primary/20 text-sm text-primary">
                                                     <span className="font-bold shrink-0">Feedback do Coach:</span>
                                                     <p>{interaction.feedback}</p>
                                                 </div>
@@ -804,9 +816,9 @@ const AnalysisReportComponent: React.FC<AnalysisReportProps> = ({
 
                     <button 
                         onClick={() => handleConfirmPulpitMode('optimized')}
-                        className="flex flex-col items-center justify-center p-6 bg-card border-2 border-indigo-500/50 hover:border-indigo-400 hover:bg-indigo-500/10 rounded-xl transition-all duration-300 group"
+                        className="flex flex-col items-center justify-center p-6 bg-card border-2 border-primary/50 hover:border-primary hover:bg-primary/10 rounded-xl transition-all duration-300 group"
                     >
-                        <OptimizedTextIcon className="w-12 h-12 text-indigo-400 group-hover:text-indigo-300 mb-4" />
+                        <OptimizedTextIcon className="w-12 h-12 text-primary group-hover:text-accent mb-4" />
                         <h3 className="text-lg font-bold text-text-primary">Versão Otimizada (IA)</h3>
                         <p className="text-sm text-text-secondary text-center mt-2">
                             Praticar a versão melhorada e reescrita pela Inteligência Artificial.

@@ -204,7 +204,7 @@ export const Recorder: React.FC<RecorderProps> = ({
     audioChunksRef.current = [];
     setIsAutoScrollPaused(false);
     
-    if (!isApiKeySet) {
+    if (!isApiKeySet || !apiKey) {
       const errorMsg = "API Key do Google Gemini não configurada.";
       setError(errorMsg);
       showToast(errorMsg, 'error');

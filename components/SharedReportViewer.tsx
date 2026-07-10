@@ -27,7 +27,7 @@ export const SharedReportViewer: React.FC<SharedReportViewerProps> = ({ session 
   return (
     <div className="w-full max-w-4xl p-6 bg-card border border-card-border rounded-lg shadow-lg animate-fade-in-up">
         <div className="text-center mb-6 border-b border-card-border/50 pb-4">
-            <h1 className="text-2xl md:text-3xl font-bold bg-gradient-to-r from-purple-400 to-indigo-400 text-transparent bg-clip-text">
+            <h1 className="text-2xl md:text-3xl font-bold bg-gradient-to-r from-primary to-accent text-transparent bg-clip-text">
                 Relatório de Análise Compartilhado
             </h1>
             <p className="text-text-secondary mt-1">Sessão: {getSessionTitle(session)}</p>

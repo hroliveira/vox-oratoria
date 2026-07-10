@@ -87,7 +87,7 @@ export const LoadingIcon: React.FC<IconProps> = ({ className, ...props }) => (
     <Loader2 className={className} {...props} />
 );
 
-export const LogoIcon: React.FC<IconProps> = ({ className = 'w-8 h-8 text-indigo-400', ...props }) => (
+export const LogoIcon: React.FC<IconProps> = ({ className = 'w-8 h-8 text-primary', ...props }) => (
     <AudioWaveform className={className} {...props} />
 );
 

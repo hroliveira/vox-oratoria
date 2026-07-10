@@ -1,6 +1,4 @@
 import React from 'react';
-import { LogoIcon } from '../icons';
-
 interface LegalLayoutProps {
     children: React.ReactNode;
     onBack: () => void;
@@ -12,8 +10,8 @@ export const LegalLayout: React.FC<LegalLayoutProps> = ({ children, onBack }) =>
             <header className="sticky top-0 p-4 z-50 bg-background/80 backdrop-blur-sm border-b border-border">
                 <div className="container mx-auto flex justify-between items-center">
                     <button onClick={onBack} className="flex items-center gap-3">
-                        <LogoIcon />
-                        <h1 className="text-xl font-bold tracking-tight bg-gradient-to-r from-purple-400 to-indigo-400 text-transparent bg-clip-text">vOx Oratória</h1>
+                        <img src="/logo-autoniza.png" alt="Autoniza" className="w-9 h-9 rounded-md object-contain" />
+                        <h1 className="text-xl font-bold tracking-tight bg-gradient-to-r from-primary to-accent text-transparent bg-clip-text">vOx Oratória</h1>
                     </button>
                     <button onClick={onBack} className="px-6 py-2 bg-primary hover:bg-primary-hover rounded-full font-semibold transition-colors duration-300 text-sm">
                         ‹ Voltar
