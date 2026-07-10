@@ -75,7 +75,7 @@ export const ChatWidget: React.FC<ChatWidgetProps> = ({ onNavigate }) => {
             {isOpen && (
                 <div className="fixed bottom-24 right-6 z-[100] w-[90vw] max-w-md h-[70vh] max-h-[600px] bg-card border-2 border-border rounded-xl shadow-2xl flex flex-col" style={{ animation: 'fade-in-up 0.3s ease-out' }}>
                     <header className="p-4 border-b-2 border-border flex items-center gap-3 flex-shrink-0">
-                        <LogoIcon className="w-8 h-8 text-indigo-400" />
+                        <LogoIcon className="w-8 h-8 text-primary" />
                         <div>
                             <h3 className="font-bold text-lg text-foreground">Guia vOx</h3>
                             <p className="text-xs text-green-400 flex items-center gap-1">

@@ -1,5 +1,5 @@
 import React from 'react';
-import { LogoIcon, RecordIcon, BrainCircuit, ShieldCheck, CloudIcon, CloudUploadIcon, AlertCircleIcon, SettingsIcon, UserIcon } from '../icons';
+import { RecordIcon, BrainCircuit, ShieldCheck, CloudIcon, CloudUploadIcon, AlertCircleIcon, SettingsIcon, UserIcon } from '../icons';
 
 interface LandingPageProps {
     onStartAuth: () => void;
@@ -37,9 +37,9 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onStartAuth, onNavigat
             <header className="fixed top-0 left-0 right-0 p-4 z-50 bg-background/90 backdrop-blur-md border-b border-border/50">
                 <div className="container mx-auto flex justify-between items-center">
                     <div className="flex items-center gap-3">
-                        <LogoIcon className="w-8 h-8 text-primary" />
+                        <img src="/logo-autoniza.png" alt="Autoniza" className="w-9 h-9 rounded-md object-contain" />
                         <div>
-                            <h1 className="text-xl font-bold tracking-tight bg-gradient-to-r from-purple-400 to-indigo-400 text-transparent bg-clip-text">vOx Oratória</h1>
+                            <h1 className="text-xl font-bold tracking-tight bg-gradient-to-r from-primary to-accent text-transparent bg-clip-text">vOx Oratória</h1>
                             <span className="text-[10px] uppercase tracking-wider font-bold text-green-400 bg-green-400/10 px-2 py-0.5 rounded-full ml-2">Online • Local</span>
                         </div>
                     </div>
@@ -65,7 +65,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onStartAuth, onNavigat
             <main className="flex-grow pt-32 pb-20">
                 {/* Hero Section */}
                 <section className="container mx-auto px-4 text-center mb-24">
-                    <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 text-sm font-medium mb-8 animate-fade-in-up">
+                    <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-sm font-medium mb-8 animate-fade-in-up">
                         <BrainCircuit className="w-4 h-4" />
                         Ambiente de Desenvolvimento Configurado com Sucesso
                     </div>
@@ -99,7 +99,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onStartAuth, onNavigat
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <InfoCard icon={<ShieldCheck className="w-6 h-6"/>} title="Arquitetura Local-First">
                             <p>O vOx foi construído seguindo a filosofia <strong>Local-First</strong>. Isso significa que não possuímos um banco de dados na nuvem para armazenar suas informações.</p>
-                            <p className="mt-2 text-indigo-300 font-semibold">Tudo fica salvo no seu dispositivo.</p>
+                            <p className="mt-2 text-primary font-semibold">Tudo fica salvo no seu dispositivo.</p>
                         </InfoCard>
 
                         <InfoCard icon={<CloudIcon className="w-6 h-6"/>} title="Persistência via IndexedDB">
@@ -161,7 +161,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onStartAuth, onNavigat
                     <div className="max-w-4xl mx-auto bg-gradient-to-br from-slate-900 to-slate-800 border border-slate-700 rounded-3xl p-12 text-center relative overflow-hidden">
                         <div className="absolute inset-0 bg-grid-white/[0.05] [mask-image:linear-gradient(to_bottom,white,transparent)]"></div>
                         <div className="relative z-10">
-                            <AlertCircleIcon className="w-12 h-12 text-indigo-400 mx-auto mb-6" />
+                            <AlertCircleIcon className="w-12 h-12 text-primary mx-auto mb-6" />
                             <h2 className="text-3xl md:text-4xl font-bold mb-4">Encontrou um Bug ou tem uma Ideia?</h2>
                             <p className="text-lg text-slate-300 mb-8 max-w-2xl mx-auto">
                                 Este é um projeto colaborativo em constante evolução. Sua contribuição é essencial para torná-lo melhor para todos.
@@ -195,7 +195,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onStartAuth, onNavigat
                 <div className="container mx-auto px-4">
                     <div className="flex flex-col items-center justify-center gap-4 mb-4">
                         <div className="flex items-center gap-2 text-text-secondary">
-                            <LogoIcon className="w-6 h-6" />
+                            <img src="/logo-autoniza.png" alt="Autoniza" className="w-7 h-7 rounded object-contain" />
                             <span className="text-lg font-bold">vOx Oratória</span>
                         </div>
                         <div className="flex gap-4 text-sm text-text-secondary/70">

@@ -126,7 +126,7 @@ const getEventClassName = (eventType: string) => {
         case 'UNCLEAR_PHRASE': return 'bg-amber-500/20 border-b-2 border-amber-500/50 cursor-pointer';
         case 'MONOTONE_DELIVERY': return 'bg-blue-500/20 border-b-2 border-blue-500/50 cursor-pointer';
         case 'STRONG_PHRASE': return 'bg-green-500/20 border-b-2 border-green-500/50 cursor-pointer';
-        default: return 'bg-purple-500/20 border-b-2 border-purple-500/50 cursor-pointer';
+        default: return 'bg-primary/20 border-b-2 border-primary/50 cursor-pointer';
     }
 };
 
@@ -349,7 +349,7 @@ const QASessionView: React.FC<{ qaSession: QASession }> = ({ qaSession }) => {
                                 <span className="text-xs font-bold text-text-secondary uppercase">Sua Resposta:</span>
                                 <p className="text-sm text-text-primary mt-1 italic">"{interaction.userAnswer}"</p>
                             </div>
-                            <div className="flex items-start gap-2 bg-indigo-500/10 p-2 rounded text-xs text-indigo-200">
+                            <div className="flex items-start gap-2 bg-primary/10 p-2 rounded text-xs text-primary">
                                 <span className="font-bold shrink-0">Feedback:</span>
                                 <p>{interaction.feedback}</p>
                             </div>
@@ -753,7 +753,7 @@ const AnalysisReportComponent: React.FC<AnalysisReportProps> = ({
                                                     <p className="text-sm text-text-secondary italic mb-1">Sua resposta:</p>
                                                     <p className="text-text-primary">"{interaction.userAnswer}"</p>
                                                 </div>
-                                                <div className="flex items-start gap-2 bg-indigo-500/10 p-3 rounded border border-indigo-500/20 text-sm text-indigo-200">
+                                                <div className="flex items-start gap-2 bg-primary/10 p-3 rounded border border-primary/20 text-sm text-primary">
                                                     <span className="font-bold shrink-0">Feedback do Coach:</span>
                                                     <p>{interaction.feedback}</p>
                                                 </div>
@@ -804,9 +804,9 @@ const AnalysisReportComponent: React.FC<AnalysisReportProps> = ({
 
                     <button 
                         onClick={() => handleConfirmPulpitMode('optimized')}
-                        className="flex flex-col items-center justify-center p-6 bg-card border-2 border-indigo-500/50 hover:border-indigo-400 hover:bg-indigo-500/10 rounded-xl transition-all duration-300 group"
+                        className="flex flex-col items-center justify-center p-6 bg-card border-2 border-primary/50 hover:border-primary hover:bg-primary/10 rounded-xl transition-all duration-300 group"
                     >
-                        <OptimizedTextIcon className="w-12 h-12 text-indigo-400 group-hover:text-indigo-300 mb-4" />
+                        <OptimizedTextIcon className="w-12 h-12 text-primary group-hover:text-accent mb-4" />
                         <h3 className="text-lg font-bold text-text-primary">Versão Otimizada (IA)</h3>
                         <p className="text-sm text-text-secondary text-center mt-2">
                             Praticar a versão melhorada e reescrita pela Inteligência Artificial.

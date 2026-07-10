@@ -225,7 +225,7 @@ export const QASimulation: React.FC<QASimulationProps> = ({ context, onComplete,
                         <div key={index} className="p-3 bg-background/50 rounded-lg opacity-50">
                             <p className="text-sm text-text-secondary font-semibold">Sua Resposta Anterior:</p>
                             <p className="text-sm text-text-secondary italic">"{interaction.userAnswer}"</p>
-                            <p className="text-xs text-indigo-300 mt-1">Feedback: {interaction.feedback}</p>
+                            <p className="text-xs text-primary mt-1">Feedback: {interaction.feedback}</p>
                         </div>
                     ))}
                 </div>

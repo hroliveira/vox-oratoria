@@ -50,7 +50,7 @@ const NextStepSuggestionCard: React.FC<NextStepSuggestionCardProps> = ({ suggest
   };
 
   return (
-    <div className="p-6 bg-gradient-to-br from-indigo-500/20 to-card border border-indigo-500/50 rounded-lg animate-fade-in">
+    <div className="p-6 bg-gradient-to-br from-primary/20 to-card border border-primary/50 rounded-lg animate-fade-in">
         <div className="flex flex-col md:flex-row items-center text-center md:text-left gap-6">
             <div className="text-primary flex-shrink-0">
                 <Lightbulb className="w-10 h-10" />

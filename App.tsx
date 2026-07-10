@@ -345,8 +345,8 @@ const App: React.FC = () => {
         <header className="p-4 border-b border-card-border/50 sticky top-0 bg-background/80 backdrop-blur-sm z-20">
           <div className="container mx-auto flex justify-between items-center">
             <button onClick={handleGoToDashboard} className="flex items-center gap-3 cursor-pointer">
-              <LogoIcon />
-              <h1 className="text-xl md:text-2xl font-bold tracking-tight bg-gradient-to-r from-purple-400 to-indigo-400 text-transparent bg-clip-text">vOx Oratória</h1>
+              <img src="/logo-autoniza.png" alt="Autoniza" className="w-9 h-9 rounded-md object-contain" />
+              <h1 className="text-xl md:text-2xl font-bold tracking-tight bg-gradient-to-r from-primary to-accent text-transparent bg-clip-text">vOx Oratória</h1>
             </button>
               <nav className="hidden md:flex items-center gap-2">
                   <a href="#" onClick={(e) => { e.preventDefault(); handleGoToDashboard(); }} className={`flex items-center gap-2 px-4 py-2 rounded-md transition-colors duration-200 ${appState === 'dashboard' ? 'bg-primary text-white' : 'bg-slate-700/50 hover:bg-slate-700'}`}><DashboardIcon /> <span className="hidden md:inline">Painel</span></a>
